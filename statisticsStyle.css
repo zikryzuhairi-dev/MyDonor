@@ -1,0 +1,17 @@
+/* STATISTICS PAGE ONLY */
+#status{
+ text-align:center;
+ padding:12px;
+ color:#666;
+}
+#totalDonation{
+ font-size:48px;
+ font-weight:bold;
+ text-align:center;
+ color:#d62839;
+ padding:20px;
+}
+canvas{
+ width:100%!important;
+ max-height:auto !important;
+}

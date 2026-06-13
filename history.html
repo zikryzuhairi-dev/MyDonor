@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyDonor | Donation History</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d62839">
+    <script src="auth.js"></script>
+    <script src="serviceWorkerRegister.js"></script>
+</head>
+<body>
+
+    <header>
+        <h2>Donation History</h2>
+        <p>Track your donation records and favorite centers.</p>
+    </header>
+
+    <div id="navbar"></div>
+
+    <main class="page-container">
+        <section class="card">
+            <h3>Log New Donation</h3>
+            <p class="muted-text">Keep your latest donation details in one place.</p>
+
+            <form id="history-form">
+                <label for="donation-date">Donation Date</label>
+                <input type="date" id="donation-date" required>
+
+                <label for="donation-location">Location / Blood Center</label>
+                <input
+                    type="text"
+                    id="donation-location"
+                    list="center-suggestions"
+                    placeholder="Start typing or use nearest center"
+                    required
+                >
+                <datalist id="center-suggestions"></datalist>
+
+                <button type="button" id="nearestCenterBtn" class="secondary-button">
+                    Suggest Nearest Center
+                </button>
+                <p id="location-status" class="status-text"></p>
+
+                <button type="submit">Add Record</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3>Your Donation History</h3>
+            <div id="history-list"></div>
+        </section>
+    </main>
+
+    <script src="history.js"></script>
+    <script src="loadNavbar.js"></script>
+</body>
+</html>

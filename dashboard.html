@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MyDonor Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d62839">
+    <script src="auth.js"></script>
+    <script src="serviceWorkerRegister.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h2>MyDonor</h2>
+        <p>Hi Donor, your blood can save lives today</p>
+    </header>
+
+    <div id="navbar"></div>
+
+    <div class="floating-stats">
+        <div class="float-card">
+            <span>Total</span>
+            <h3 id="dashboardDonationTotal">--</h3>
+            <p>Donations</p>
+        </div>
+
+        <div class="float-card">
+            <span>Nearby</span>
+            <h3 id="dashboardCenterTotal">3</h3>
+            <p>Centers</p>
+        </div>
+
+        <div class="float-card">
+            <span>Covered</span>
+            <h3 id="dashboardStateTotal">--</h3>
+            <p>States</p>
+        </div>
+    </div>
+
+    <main class="dashboard-main">
+        <section class="main-action">
+            <h3>Start Donating Journey</h3>
+            <button class="big-button" onclick="location.href='map.html'">
+                Find Nearest Blood Center
+            </button>
+        </section>
+
+        <section class="feature-section">
+            <button class="feature-card" onclick="location.href='statistics.html'">
+                <span class="feature-text">
+                    <strong>Analytics</strong>
+                    <small>Blood donation insights</small>
+                </span>
+            </button>
+
+            <button class="feature-card" onclick="location.href='eligibility.html'">
+                <span class="feature-text">
+                    <strong>Eligibility</strong>
+                    <small>Check before donating</small>
+                </span>
+            </button>
+
+            <button class="feature-card" onclick="location.href='education.html'">
+                <span class="feature-text">
+                    <strong>Education</strong>
+                    <small>Compatibility table and donation tips</small>
+                </span>
+            </button>
+
+            <button class="feature-card" onclick="location.href='history.html'">
+                <span class="feature-text">
+                    <strong>History</strong>
+                    <small>Your donation records</small>
+                </span>
+            </button>
+        </section>
+
+        <section class="info-banner">
+            <p>One donation can save up to 3 lives</p>
+        </section>
+    </main>
+
+    <script>
+        const loggedIn = localStorage.getItem("loggedIn");
+
+        if (!loggedIn) {
+            alert("Please login first!");
+            window.location.href = "login.html";
+        }
+
+        async function loadDashboardStats() {
+    try {
+        const response = await fetch("./blood_donations_state.csv");
+        const text = await response.text();
+
+        const lines = text.trim().split("\n");
+
+        const rows = lines.slice(1).map(line => {
+            const [date, state, blood_type, donations] = line.split(",");
+
+            return {
+                date,
+                state,
+                blood_type,
+                donations: Number(donations)
+            };
+        });
+
+        const total = rows.reduce(
+            (sum, row) => sum + row.donations,
+            0
+        );
+
+        const states = new Set(
+            rows.map(row => row.state)
+        );
+
+        document.getElementById("dashboardDonationTotal")
+            .textContent = total.toLocaleString();
+
+        document.getElementById("dashboardStateTotal")
+            .textContent = states.size;
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("dashboardDonationTotal")
+            .textContent = "N/A";
+
+        document.getElementById("dashboardStateTotal")
+            .textContent = "N/A";
+    }
+}
+
+loadDashboardStats();
+
+        loadDashboardStats();
+    </script>
+    <script src="loadNavbar.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="MyDonor maskable app icon">
+  <rect width="512" height="512" fill="#d62839"/>
+  <circle cx="256" cy="256" r="180" fill="#ffffff"/>
+  <path d="M256 112c58 73 98 132 98 188 0 61-43 112-98 112s-98-51-98-112c0-56 40-115 98-188z" fill="#d62839"/>
+  <path d="M216 292h80M256 252v80" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+</svg>

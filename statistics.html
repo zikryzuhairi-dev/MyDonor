@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyDonor Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="statisticsStyle.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d62839">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="serviceWorkerRegister.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>MyDonor</h1>
+    <p>Blood Donation Analytics</p>
+  </header>
+
+  <div id="navbar"></div>
+  
+  <main>
+    <div id="status">
+      Loading...
+    </div>
+
+    <section class="card">
+      <h2>Total Donations</h2>
+      <div id="totalDonation">
+        --
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>State Comparison</h2>
+      <canvas id="stateChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Blood Group Distribution</h2>
+      <canvas id="bloodChart"></canvas>
+    </section>
+  </main>
+
+  <script src="loadNavbar.js"></script>
+  <script type="module" src="analytics.js"></script>
+
+</body>
+</html>

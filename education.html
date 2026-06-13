@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyDonor | Education</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d62839">
+    <script src="auth.js"></script>
+    <script src="serviceWorkerRegister.js"></script>
+</head>
+<body>
+
+    <header>
+        <h2>Donation Education</h2>
+        <p>Learn blood compatibility and simple donation care tips.</p>
+    </header>
+
+    <div id="navbar"></div>
+
+    <main class="page-container">
+        <section class="card">
+            <h3>Blood Compatibility Table</h3>
+            <p class="muted-text">Use this as a quick guide for red blood cell donation compatibility.</p>
+
+            <div class="table-scroll">
+                <table class="compatibility-table">
+                    <thead>
+                        <tr>
+                            <th>Blood Type</th>
+                            <th>Can Donate To</th>
+                            <th>Can Receive From</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A+</td>
+                            <td>A+, AB+</td>
+                            <td>A+, A-, O+, O-</td>
+                        </tr>
+                        <tr>
+                            <td>A-</td>
+                            <td>A+, A-, AB+, AB-</td>
+                            <td>A-, O-</td>
+                        </tr>
+                        <tr>
+                            <td>B+</td>
+                            <td>B+, AB+</td>
+                            <td>B+, B-, O+, O-</td>
+                        </tr>
+                        <tr>
+                            <td>B-</td>
+                            <td>B+, B-, AB+, AB-</td>
+                            <td>B-, O-</td>
+                        </tr>
+                        <tr>
+                            <td>AB+</td>
+                            <td>AB+</td>
+                            <td>All blood types</td>
+                        </tr>
+                        <tr>
+                            <td>AB-</td>
+                            <td>AB+, AB-</td>
+                            <td>AB-, A-, B-, O-</td>
+                        </tr>
+                        <tr>
+                            <td>O+</td>
+                            <td>O+, A+, B+, AB+</td>
+                            <td>O+, O-</td>
+                        </tr>
+                        <tr>
+                            <td>O-</td>
+                            <td>All blood types</td>
+                            <td>O-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Before Donation</h3>
+            <ul class="tip-list">
+                <li>Eat a balanced meal and avoid donating on an empty stomach.</li>
+                <li>Drink enough water before your appointment.</li>
+                <li>Sleep well the night before donation.</li>
+                <li>Bring your identification and share any health concerns with staff.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h3>After Donation</h3>
+            <ul class="tip-list">
+                <li>Rest for a few minutes before leaving the donation area.</li>
+                <li>Keep drinking water for the rest of the day.</li>
+                <li>Avoid heavy exercise or lifting for several hours.</li>
+                <li>If you feel dizzy, sit or lie down and ask for help.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="loadNavbar.js"></script>
+</body>
+</html>

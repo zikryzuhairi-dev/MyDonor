@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyDonor | Eligibility Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d62839">
+    <script src="auth.js"></script>
+    <script src="serviceWorkerRegister.js"></script>
+</head>
+<body>
+
+    <header>
+        <h2>Eligibility Checker</h2>
+        <p>Answer a few quick questions before donating.</p>
+    </header>
+
+    <div id="navbar"></div>
+
+    <main class="page-container">
+        <section class="card">
+            <h3>Am I Eligible to Donate?</h3>
+            <p class="muted-text">Please complete the quick questionnaire below.</p>
+
+            <form id="eligibility-form">
+                <label for="age">Age (Years)</label>
+                <input type="number" id="age" required min="1" max="100" placeholder="e.g., 23">
+
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" required min="1" max="200" placeholder="e.g., 55">
+
+                <label for="health">Are you feeling completely healthy today?</label>
+                <select id="health">
+                    <option value="yes">Yes, completely healthy</option>
+                    <option value="no">No, I have fever, cold, or flu symptoms</option>
+                </select>
+
+                <label for="lifestyle">Have you received a tattoo or body piercing within the last 6 months?</label>
+                <select id="lifestyle">
+                    <option value="no">No / More than 6 months ago</option>
+                    <option value="yes">Yes, within the past 6 months</option>
+                </select>
+
+                <button type="submit">Check Eligibility</button>
+            </form>
+
+            <div id="result-container"></div>
+        </section>
+    </main>
+
+    <script src="eligibility.js"></script>
+    <script src="loadNavbar.js"></script>
+</body>
+</html>

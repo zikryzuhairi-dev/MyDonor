@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <script src="serviceWorkerRegister.js"></script>
+</head>
+
+<body>
+
+<header>
+  <h2>My Profile</h2>
+</header>  
+
+<div id="navbar"></div>
+
+<main class="page-container">
+  <section class="card">
+    <div class="profile-card">
+      <!-- Aku tambah tag <span> dan ID supaya JS boleh target tempat ni -->
+      <p><b>Name:</b> <span id="profile-name">Loading...</span></p>
+      <p><b>Email:</b> <span id="profile-email">Loading...</span></p>
+      
+      <!-- Blood Type & Donations ni kita biar dulu sebab kat register.html tak minta input ni -->
+      <p><b>Blood Type:</b> O+</p>
+      <p><b>Total Donations:</b> 2</p>
+    </div>
+  </section>
+</main>
+
+<script src="loadNavbar.js"></script>
+
+<!-- Tambah script ni untuk tarik data dari localStorage -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Tarik balik data user yang dah disave dalam auth.js
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    const isLoggedIn = localStorage.getItem("loggedIn");
+
+    // Check kalau user dah register dan tengah login
+    if (storedUser && isLoggedIn === "true") {
+      // Masukkan nama dan emel dari localStorage ke dalam HTML
+      document.getElementById("profile-name").textContent = storedUser.name;
+      document.getElementById("profile-email").textContent = storedUser.email;
+    } else {
+      // Kalau belum login, hantar balik ke page login
+      window.location.href = "login.html";
+    }
+  });
+</script>
+
+</body>
+</html>
